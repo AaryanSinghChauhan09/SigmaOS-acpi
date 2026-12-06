@@ -13,7 +13,7 @@ jobs:
   manifest:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           path: SigmaOS-acpi
       - name: Validate manifest and README
@@ -37,17 +37,17 @@ jobs:
       - name: Explain skipped compile check
         if: ${{ env.SIGMAOS_REPO_TOKEN == '' }}
         run: echo "::notice::Set SIGMAOS_REPO_TOKEN with read access to private SigmaOS path dependencies to enable cargo check."
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         if: ${{ env.SIGMAOS_REPO_TOKEN != '' }}
         with:
           path: SigmaOS-acpi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         if: ${{ env.SIGMAOS_REPO_TOKEN != '' }}
         with:
           repository: AaryanSinghChauhan09/SigmaOS-kernel
           path: SigmaOS-kernel
           token: ${{ secrets.SIGMAOS_REPO_TOKEN }}
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
         if: ${{ env.SIGMAOS_REPO_TOKEN != '' }}
       - name: Check library
         if: ${{ env.SIGMAOS_REPO_TOKEN != '' }}
