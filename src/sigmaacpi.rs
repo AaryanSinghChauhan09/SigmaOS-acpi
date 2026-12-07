@@ -83,11 +83,10 @@ impl BatteryInfo {
     }
 
     pub fn percentage(&self) -> u32 {
-        if self.capacity == 0 {
-            0
-        } else {
-            self.remaining.saturating_mul(100) / self.capacity
-        }
+        self.remaining
+            .saturating_mul(100)
+            .checked_div(self.capacity)
+            .unwrap_or(0)
     }
 }
 
