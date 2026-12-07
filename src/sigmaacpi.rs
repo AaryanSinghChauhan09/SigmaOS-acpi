@@ -86,7 +86,7 @@ impl BatteryInfo {
         if self.capacity == 0 {
             0
         } else {
-            (self.remaining * 100) / self.capacity
+            self.remaining.saturating_mul(100) / self.capacity
         }
     }
 }
@@ -228,6 +228,122 @@ impl SigmaACPI {
     pub fn thermal_zone_count(&self) -> usize {
         self.thermal_zones.len()
     }
+
+    /// Refresh battery, AC, and thermal state from Linux sysfs
+    /// (`/sys/class/power_supply`, `/sys/class/thermal`). Returns the
+    /// number of devices updated. Devices absent from sysfs are left
+    /// untouched, so this is safe on desktops without batteries.
+    pub fn refresh_from_sysfs(&mut self) -> usize {
+        let mut updated = 0usize;
+
+        // --- Power supplies -------------------------------------------------
+        if let Ok(entries) = std::fs::read_dir("/sys/class/power_supply") {
+            let mut ac_online: Option<bool> = None;
+            for entry in entries.flatten() {
+                let dir = entry.path();
+                let name = entry.file_name().to_string_lossy().into_owned();
+                let read = |f: &str| read_sysfs(&dir.join(f));
+
+                match read("type").as_deref() {
+                    Some("Battery") => {
+                        let capacity: u32 =
+                            read("capacity").and_then(|v| v.parse().ok()).unwrap_or(0);
+                        let status = read("status").unwrap_or_default();
+                        let state = match status.as_str() {
+                            "Charging" => BatteryState::Charging,
+                            "Discharging" => BatteryState::Discharging,
+                            "Full" => BatteryState::Full,
+                            _ => BatteryState::Unknown,
+                        };
+                        // voltage_now is microvolts; report millivolts.
+                        let voltage = read("voltage_now")
+                            .and_then(|v| v.parse::<u32>().ok())
+                            .map(|uv| uv / 1000);
+                        // temp is tenths of a degree Celsius.
+                        let temperature = read("temp")
+                            .and_then(|v| v.parse::<i32>().ok())
+                            .map(|t| t / 10);
+
+                        let bat = BatteryInfo {
+                            id: name.clone(),
+                            capacity: capacity.max(1),
+                            remaining: capacity,
+                            state,
+                            voltage,
+                            temperature,
+                        };
+                        self.batteries.insert(name.clone(), bat);
+                        updated += 1;
+                    }
+                    Some("Mains") | Some("USB") => {
+                        if let Some(v) = read("online").and_then(|v| v.parse::<u32>().ok()) {
+                            ac_online = Some(v == 1);
+                        }
+                    }
+                    _ => {}
+                }
+            }
+            if let Some(online) = ac_online {
+                self.ac_power = online;
+            }
+        }
+
+        // --- Thermal zones --------------------------------------------------
+        if let Ok(entries) = std::fs::read_dir("/sys/class/thermal") {
+            for entry in entries.flatten() {
+                let name = entry.file_name().to_string_lossy().into_owned();
+                if !name.starts_with("thermal_zone") {
+                    continue;
+                }
+                let dir = entry.path();
+                let temp_mc: Option<i32> =
+                    read_sysfs(&dir.join("temp")).and_then(|v| v.parse::<i32>().ok());
+                let Some(temp_mc) = temp_mc else { continue };
+                let zone_name = read_sysfs(&dir.join("type")).unwrap_or_else(|| name.clone());
+
+                // Collect trip point temperatures (millidegC -> degC).
+                let mut points: Vec<i32> = Vec::new();
+                if let Ok(files) = std::fs::read_dir(&dir) {
+                    for f in files.flatten() {
+                        let fname = f.file_name().to_string_lossy().into_owned();
+                        if fname.starts_with("trip_point_") && fname.ends_with("_temp") {
+                            if let Ok(v) = std::fs::read_to_string(f.path()) {
+                                if let Ok(mc) = v.trim().parse::<i32>() {
+                                    points.push(mc / 1000);
+                                }
+                            }
+                        }
+                    }
+                }
+                points.sort_unstable();
+
+                let zone = ThermalZone {
+                    id: name.clone(),
+                    name: zone_name,
+                    temperature: temp_mc / 1000,
+                    trip_points: points,
+                    state: ThermalState::Normal,
+                };
+                self.thermal_zones.insert(name, zone);
+                updated += 1;
+            }
+        }
+
+        // Recompute thermal states after temperatures/trip points update.
+        for zone in self.thermal_zones.values_mut() {
+            zone.update_state();
+        }
+
+        updated
+    }
+}
+
+/// Read a sysfs file and return its trimmed contents.
+fn read_sysfs(path: &std::path::Path) -> Option<String> {
+    std::fs::read_to_string(path)
+        .ok()
+        .map(|s| s.trim().to_string())
+        .filter(|s| !s.is_empty())
 }
 
 impl Default for SigmaACPI {
