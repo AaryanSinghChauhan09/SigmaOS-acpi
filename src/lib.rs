@@ -50,7 +50,9 @@ impl AcpiManager {
     }
 
     pub fn add_event(&mut self, event: AcpiEvent) -> Result<(), AcpiError> {
-        if event.name.trim().is_empty() { return Err(AcpiError::EmptyName); }
+        if event.name.trim().is_empty() {
+            return Err(AcpiError::EmptyName);
+        }
         let id = event.id.clone();
         if self.events.contains_key(&id) {
             return Err(AcpiError::DuplicateEvent(id.clone()));
@@ -59,9 +61,13 @@ impl AcpiManager {
         Ok(())
     }
 
-    pub fn event_count(&self) -> usize { self.events.len() }
+    pub fn event_count(&self) -> usize {
+        self.events.len()
+    }
 
-    pub fn get_event(&self, id: &str) -> Option<&AcpiEvent> { self.events.get(id) }
+    pub fn get_event(&self, id: &str) -> Option<&AcpiEvent> {
+        self.events.get(id)
+    }
 }
 
 #[cfg(test)]
@@ -78,7 +84,12 @@ mod tests {
     #[test]
     fn test_add_event_aaa() {
         let mut a = AcpiManager::new("My ACPI");
-        let e = AcpiEvent { id: "e1".into(), name: "power-button".into(), event_type: "button".into(), action: "suspend".into() };
+        let e = AcpiEvent {
+            id: "e1".into(),
+            name: "power-button".into(),
+            event_type: "button".into(),
+            action: "suspend".into(),
+        };
         a.add_event(e).unwrap();
         assert_eq!(a.event_count(), 1);
     }
@@ -86,16 +97,31 @@ mod tests {
     #[test]
     fn test_empty_name_rejected_aaa() {
         let mut a = AcpiManager::new("My ACPI");
-        let e = AcpiEvent { id: "x".into(), name: "".into(), event_type: "a".into(), action: "b".into() };
+        let e = AcpiEvent {
+            id: "x".into(),
+            name: "".into(),
+            event_type: "a".into(),
+            action: "b".into(),
+        };
         assert!(a.add_event(e).is_err());
     }
 
     #[test]
     fn test_duplicate_rejected_aaa() {
         let mut a = AcpiManager::new("My ACPI");
-        let e = AcpiEvent { id: "x".into(), name: "X".into(), event_type: "a".into(), action: "b".into() };
+        let e = AcpiEvent {
+            id: "x".into(),
+            name: "X".into(),
+            event_type: "a".into(),
+            action: "b".into(),
+        };
         a.add_event(e).unwrap();
-        let e2 = AcpiEvent { id: "x".into(), name: "X".into(), event_type: "a".into(), action: "b".into() };
+        let e2 = AcpiEvent {
+            id: "x".into(),
+            name: "X".into(),
+            event_type: "a".into(),
+            action: "b".into(),
+        };
         assert!(a.add_event(e2).is_err());
     }
 }

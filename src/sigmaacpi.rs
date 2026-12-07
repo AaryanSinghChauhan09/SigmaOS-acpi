@@ -3,7 +3,6 @@
 //! Provides comprehensive ACPI power management SigmaOS-native component
 //! Supports power events, battery management, and thermal control.
 
-
 extern crate alloc;
 
 use alloc::{
