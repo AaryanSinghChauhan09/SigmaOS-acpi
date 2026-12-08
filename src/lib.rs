@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-acpi: ACPI power management model.
 //!
 //! Real implementation: power states, events, and validation.
