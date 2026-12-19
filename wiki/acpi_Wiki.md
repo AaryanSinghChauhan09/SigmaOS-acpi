@@ -1,50 +1,30 @@
-# SigmaOS-SigmaOS-acpi Component Wiki
+# SigmaOS-acpi Component Wiki
 
-## Overview
-SigmaOS-SigmaOS-acpi provides ACPI table parsing primitives for SigmaOS. for the SigmaOS operating system. It demonstrates the subsystem and integration within the SigmaOS ecosystem, following the principles of clear abstraction and deterministic initialization.
+ACPI table parsing primitives for SigmaOS
 
-## Principles
-- Single Responsibility
-- SigmaOS-acpi Abstraction
-- Fail-Fast on SigmaOS-acpi Initialization Errors
-- Deterministic SigmaOS-acpi Setup
-- Clear Abstraction Over SigmaOS-acpi APIs
-- Composition over Inheritance for SigmaOS-acpi extensions
+## Component contract
 
-## Architecture
-SigmaOS-SigmaOS-acpi follows a SigmaOS-acpi pattern:
-- **SigmaOS-acpi Core**: Provides SigmaOS-acpi support, SigmaOS-acpi management, and SigmaOS-acpi tracking
-- **Management**: Supports SigmaOS-acpi management, SigmaOS-acpi configuration, and SigmaOS-acpi lifecycle
-- **Tracking**: Supports SigmaOS-acpi status, SigmaOS-acpi tracking, and SigmaOS-acpi lifecycle
-- **Error Handling**: Fail-fast on invalid SigmaOS-acpi configurations or unsupported SigmaOS-acpi types
+- See `COMPONENT.toml` for the machine-readable contract (`provides`, `depends_on`, maturity).
 
-## API
-The component provides the following public APIs:
--  - Manage a SigmaOS-acpi by given configuration
--  - Register a SigmaOS-acpi by given name
--  - Get SigmaOS-acpi status and SigmaOS-acpi availability
--  - Track SigmaOS-acpi management and SigmaOS-acpi tracking
-- Error types for SigmaOS-acpi failure scenarios or unsupported SigmaOS-acpi types
+## Engineering principles
 
-## Test Structure (Arrange-Act-ASSERT)
-All tests follow the AAA pattern:
-1. **Arrange**: Set up test environment with specific SigmaOS-acpi configuration
-2. **Act**: Execute the code under test (SigmaOS-acpi init, SigmaOS-acpi management)
-3. **Assert**: Verify the expected SigmaOS-acpi results
+SigmaOS components follow fleet-wide rules: single responsibility,
+fail-fast errors, secure defaults, SOLID/GRASP, DRY/KISS/YAGNI,
+AAA + FIRST testing, SigmaOS identity only, GPL-3.0-or-later, and
+`#![forbid(unsafe_code)]` outside kernel/driver modules.
 
-Example:
+## Development & verification
 
+- Run the build/test/lint gates documented in `AGENTS.md` and `README.md`
+  before committing (e.g. `cargo build`, `cargo test`,
+  `cargo clippy -- -D warnings`, `cargo fmt --check` for Rust crates).
+- Agents must read `.agents/skills/sigmaos-acpi-maintenance/SKILL.md` before changing code, tests, manifests, or docs.
 
-## Development
-- Follows Rust best practices with 
-- SigmaOS-acpi initialization is best-effort; gracefully degrades on unsupported configurations
-- Comprehensive error types for all SigmaOS-acpi failure scenarios
-- Unit tests provided for SigmaOS-acpi management and configuration
-- Integration tests for full SigmaOS-acpi system with actual SigmaOS-acpi integration
+## See Also
 
-## TODO
-- Add support for additional SigmaOS-acpi types
-- Expand SigmaOS-acpi capabilities (SigmaOS-acpi features, SigmaOS-acpi configurations, SigmaOS-acpi tracking)
-- Add lifecycle features (SigmaOS-acpi tracking, SigmaOS-acpi lifecycle, SigmaOS-acpi propagation)
-- Create integration tests with actual SigmaOS-acpi systems and SigmaOS-acpi integration
-- Implement SigmaOS-acpi persistence and SigmaOS-acpi state management
+- [Home](Home.md)
+- [SigmaOS connector](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet registry and hub
+
+---
+
+*This page summarizes registry metadata; implementation status is established from the component repository's source, CI, and release evidence.*
