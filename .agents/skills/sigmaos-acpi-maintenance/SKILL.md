@@ -1,6 +1,6 @@
 ---
 name: sigmaos-acpi-maintenance
-description: Maintain SigmaOS-acpi (system): ACPI table parsing primitives for SigmaOS.
+description: "Maintain SigmaOS-acpi (system): ACPI table parsing primitives for SigmaOS."
 ---
 
 # SigmaOS-acpi Maintenance & Parity Skill
