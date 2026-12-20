@@ -13,14 +13,14 @@ Use this skill whenever modifying `SigmaOS-acpi` code, tests, manifests, or docu
 |-------|-------|
 | **Name** | `SigmaOS-acpi` |
 | **Kebab** | `acpi` |
-| **Description** | ACPI table parsing primitives for SigmaOS. |
+| **Description** | ACPI power management: events, batteries, thermal zones |
 | **Version** | 0.1.0 |
 | **Kind** | component |
-| **Category** | Utilities |
-| **Language** | unknown |
+| **Category** | System Services |
+| **Language** | rust |
 | **License** | GPL-3.0-or-later |
-| Tier: Not recorded | |
-| **Provides** | None declared |
+| **Tier** | Tier 2 |
+| **Provides** | "sigmaacpi" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
@@ -44,14 +44,19 @@ Use this skill whenever modifying `SigmaOS-acpi` code, tests, manifests, or docu
 
 ### 3.2 Component-Specific Rules
 
-### Component-Specific Rules
-<Add domain-specific rules for this component's area of operation.>
-
+### System Services Rules
+- **Init Agnostic:** Support swappable init backends (systemd, OpenRC, runit, s6) via COMPONENT.toml contracts.
+- **Service Isolation:** Each service runs in its own process group with least-privilege defaults.
+- **Dependency Ordering:** Declare service start/stop ordering explicitly; no implicit coupling.
+- **Health Checks:** Every service exposes a status/health endpoint for the supervisor.
 
 ### 3.3 Build & Test Commands
 
 ```sh
-./tools-sigmaos.sh check
+cargo fmt --all -- --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo build
+cargo test
 ```
 
 ## 4. Competitor Gap Analysis
@@ -60,12 +65,16 @@ Compare this component against open-source operating system equivalents. Never s
 
 | Competitor OS | Equivalent Feature | SigmaOS Status | Gap | Action |
 |---------------|-------------------|----------------|-----|--------|
-| GNU coreutils | CLI utilities | Multiple repos exist | `--json` output, deterministic exit codes | Add `--json` to all CLI tools |
+| systemd | Unit management, dependency ordering | SigmaOS-systemd exists | Full systemd unit parity | Verify dependency ordering & enablement links |
+| OpenRC / runit / s6 | Swappable init contracts | Planned | No init abstraction layer | Add swappable init contracts in COMPONENT.toml |
 
 ## 5. Verification Gate (before any commit)
 
 ```sh
-./tools-sigmaos.sh check
+cargo fmt --all -- --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo build
+cargo test
 ```
 
 For `[contract]` (`provides` / `depends_on`) changes, also run:
