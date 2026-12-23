@@ -1,7 +1,7 @@
 # SigmaOS-acpi
 
 - **Description:** ACPI table parsing primitives for SigmaOS.
-- **Language:** Rust · **Maturity:** implemented
+- **Language:** Rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~624 non-empty LOC
 - **Tests:** `tests/` present
 - **Depends on:** `SigmaOS-system`
