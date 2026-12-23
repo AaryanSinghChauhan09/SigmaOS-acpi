@@ -62,6 +62,22 @@ Architectural and reliability patterns inspired by mature open-source components
 2. Add QEMU/OVMF hardware-in-the-loop and fault-injection tests covering corrupted metadata and partial-write recovery.
 3. Integrate cleanly with `SigmaOS-system` and `SigmaOS-ISO` boot profiles for end-to-end verified boot.
 
+### 4.3 Debian-Track Readiness (Debian/Mint-style stability)
+
+`sigmaos-acpi` parses ACPI tables used by Debian-track hardware detection:
+
+- [ ] Signed `.deb` publish into `trixie-sigmaos` via `SigmaOS-pkgs-deb/scripts/publish-deb.sh` (maintainer GPG key `SIGMAOS_DEB_SIGN_KEY` from CI secrets).
+- [ ] Repo served over HTTPS at `SIGMAOS_DEB_REPO_URL`; referenced when building the Debian live image.
+- [ ] Installed-system verification on clean trixie: `apt install sigmaos-acpi`; `piuparts` install/upgrade and `autopkgtest` smoke green in CI.
+- [ ] ACPI table parsing matches Debian `acpitool`/`acpidump` output formats on trixie.
+
+### 4.4 Maintenance & R&D (Debian-like stability)
+
+- Track Debian `acpidump`/`iasl`/`acpica` stable releases and backport safe table-parsing semantics compatible with SigmaOS identity.
+- Maintain a compatibility matrix: every ACPI table type vs. Debian reference behavior, with exit-code fidelity notes.
+- Regression watch: run acpi parsing tests on every Debian point release in CI; record results in `wiki/Regression-matrix.md`.
+- Research: reproducible ACPI table output for deterministic hardware-profile fixtures.
+
 <!-- sigmaos-whats-next:begin -->
 
 ## What's next
