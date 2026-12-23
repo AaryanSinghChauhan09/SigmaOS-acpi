@@ -11,7 +11,7 @@ principles = ["DRY", "KISS", "SOLID", "Arrange-Act-Assert", "Pristine-Sources", 
 
 [contract]
 provides = []
-depends_on = ["SigmaOS-system"]
+depends_on = []
 
 [maturity]
 status = "Implemented"
