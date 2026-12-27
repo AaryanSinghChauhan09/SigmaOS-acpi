@@ -1,9 +1,13 @@
 # SigmaOS-acpi
 
 - **Description:** ACPI table parsing primitives for SigmaOS.
-- **Language:** Rust · **Maturity:** Implemented
+- **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~624 non-empty LOC
 - **Tests:** `tests/` present
+
+## Test evidence
+
+GitHub Actions CI workflow present (.github/workflows)
 
 ## Quick start
 
@@ -44,4 +48,3 @@ rather than hand-editing._
 - [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet connector & registry
 - [SigmaOS-meta](https://github.com/AaryanSinghChauhan09/SigmaOS-meta) — fleet status & agent guide
 - [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) — bootable images + installers
-
