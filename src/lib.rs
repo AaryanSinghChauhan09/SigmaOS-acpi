@@ -1,8 +1,8 @@
 #![forbid(unsafe_code)]
+#![deny(clippy::all)]
 //! SigmaOS-acpi: ACPI power management model.
 //!
-//! Real implementation: power states, events, and validation.
-//! Replaces the 104-line CLI placeholder.
+//! Power states, events, battery telemetry, thermal zones, and validation.
 
 /// ACPI power management manager (events, batteries, thermal zones).
 pub mod sigmaacpi;
