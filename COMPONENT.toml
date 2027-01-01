@@ -11,7 +11,7 @@ contract_version = "1.0.0"
 principles = ["DRY", "KISS", "SOLID", "Arrange-Act-Assert", "Pristine-Sources", "Minimal-Kernel"]
 
 [contract]
-provides = []
+provides = ["acpi-events", "acpi-power-states", "acpi-battery-telemetry", "acpi-thermal-zones", "power-management-model"]
 depends_on = []
 
 [maturity]
