@@ -2,6 +2,7 @@
 
 - [Home](Home.md)
 - [acpi_Wiki](acpi_Wiki.md) — SigmaOS-acpi Component Wiki
+- [Development-Plan](Development-Plan.md) — SigmaOS-acpi — Development Plan
 
 ## Fleet
 
